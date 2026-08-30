@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useTransit } from "../context/TransitContext";
-import AdminSidebar from "../components/AdminSidebar";
-import "./AdminLayout.css";
+import "../pages/AdminLayout.css";
 
 const Icon = ({ d, size = 20, stroke = "currentColor", fill = "none", strokeWidth = 1.8 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={stroke}
@@ -79,24 +77,9 @@ const Modal = ({ bus, onClose }) => {
 };
 
 const ManageFleet = () => {
-  const navigate = useNavigate();
-  const { currentAdmin } = useTransit();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [search, setSearch]           = useState("");
-  const [modal, setModal]             = useState(null);
-  const [filter, setFilter]           = useState("All");
-
-  const adminName = currentAdmin?.name || "Dr. Arvind Patel";
-  const adminRole = currentAdmin?.role || "Super Admin";
-  const adminInitials = currentAdmin?.avatar ||
-    adminName
-      .trim()
-      .split(" ")
-      .filter(Boolean)
-      .map((n) => n[0])
-      .slice(0, 2)
-      .join("")
-      .toUpperCase() || "AP";
+  const [search, setSearch] = useState("");
+  const [modal, setModal]   = useState(null);
+  const [filter, setFilter] = useState("All");
 
   const filtered = BUSES.filter(b =>
     (filter === "All" || b.status === filter) &&
@@ -106,42 +89,9 @@ const ManageFleet = () => {
   );
 
   return (
-    <div className="ad-wrapper">
-      <div className="ad-root">
-        <AdminSidebar activeId="fleet" isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        {modal && <Modal bus={modal === "add" ? null : modal} onClose={() => setModal(null)} />}
-
-        <div className="ad-main">
-          <header className="ad-topbar">
-            <button className="ad-hamburger" onClick={() => setSidebarOpen(true)} aria-label="Open menu">
-              <Icon d="M3 12h18M3 6h18M3 18h18" size={22} />
-            </button>
-            <div>
-              <div className="ad-topbar-title">Manage Fleet</div>
-              <div className="ad-topbar-subtitle">Bus inventory & real-time status</div>
-            </div>
-            <div className="ad-search-wrap">
-              <Icon d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" size={16} />
-              <input className="ad-search" placeholder="Search buses, routes, drivers…" value={search} onChange={e => setSearch(e.target.value)} />
-            </div>
-            <div className="ad-topbar-right">
-              <div
-                className="ad-topbar-profile"
-                onClick={() => navigate("/admin/profile")}
-                style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}
-                title={`${adminName} (${adminRole}) — Click to view Profile`}
-              >
-                <div className="ad-avatar">{adminInitials}</div>
-                <div className="ad-avatar-info">
-                  <span className="ad-avatar-name">{adminName}</span>
-                  <span className="ad-avatar-role">{adminRole}</span>
-                </div>
-              </div>
-            </div>
-          </header>
-
-          <main className="ad-content">
-            <div className="ad-page-header">
+    <div className="view-container">
+      {modal && <Modal bus={modal === "add" ? null : modal} onClose={() => setModal(null)} />}
+      <div className="ad-page-header">
               <div className="ad-page-header-text">
                 <h2 className="ad-page-title">University Bus Fleet</h2>
                 <p className="ad-page-sub">View, add, edit and track all buses in the campus fleet network.</p>
@@ -250,9 +200,6 @@ const ManageFleet = () => {
               <span>© 2026 GLOW Bus Development System.</span>
               <span>Showing {filtered.length} of {BUSES.length} buses</span>
             </footer>
-          </main>
-        </div>
-      </div>
     </div>
   );
 };

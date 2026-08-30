@@ -1,4 +1,3 @@
-import StudentLayout from "../components/StudentLayout";
 import { useTransit } from "../context/TransitContext";
 import "../pages/AdminLayout.css";
 
@@ -48,7 +47,7 @@ const StudentTransportPass = () => {
       .toUpperCase() || "ST";
 
   return (
-    <StudentLayout title="Transport Pass" subtitle="Your digital bus pass">
+    <div className="student-view-wrap">
       <div style={{ display:"grid", gridTemplateColumns:"360px 1fr", gap:20, alignItems:"start" }}>
 
         {/* The pass card */}
@@ -118,7 +117,7 @@ const StudentTransportPass = () => {
         </div>
       </div>
       <footer className="ad-footer"><span>© 2026 GLOW Bus Development System.</span></footer>
-    </StudentLayout>
+    </div>
   );
 };
 

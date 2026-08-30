@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import StudentLayout from "../components/StudentLayout";
 import "../pages/AdminLayout.css";
 
 const Icon = ({ d, size = 20, stroke = "currentColor", fill = "none", strokeWidth = 1.8 }) => (
@@ -43,7 +42,7 @@ const MapSVG = () => (
 const StudentMyBus = () => {
   const navigate = useNavigate();
   return (
-    <StudentLayout title="My Bus" subtitle="BUS-104 · Route 2A">
+    <div className="student-view-wrap">
       {/* Bus info card */}
       <div style={{ background: "linear-gradient(135deg,#1e40af,#2563eb)", borderRadius: 16, padding: "24px 28px", color: "#fff", display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
         <div style={{ width: 60, height: 60, background: "rgba(255,255,255,0.18)", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -119,7 +118,7 @@ const StudentMyBus = () => {
       </div>
 
       <footer className="ad-footer"><span>© 2026 GLOW Bus Development System.</span></footer>
-    </StudentLayout>
+    </div>
   );
 };
 export default StudentMyBus;

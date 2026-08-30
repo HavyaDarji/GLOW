@@ -1,5 +1,4 @@
 import { useState } from "react";
-import StudentLayout from "../components/StudentLayout";
 import { useTransit } from "../context/TransitContext";
 import "./AdminLayout.css";
 
@@ -41,7 +40,7 @@ const StudentFees = () => {
   const studentTxns = (transactions || []).filter((t) => t.studentId === student.id);
 
   return (
-    <StudentLayout title="Fees & Payments" subtitle="Manage your university transport dues and view payment receipts">
+    <div className="student-view-wrap">
       {/* ── TOP FEE STATUS CARDS ────────────────────────────────── */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginBottom: 24 }}>
         <div style={{ background: "#fff", border: "1px solid #e8eaf0", borderRadius: 14, padding: "20px" }}>
@@ -371,7 +370,7 @@ const StudentFees = () => {
       )}
 
       <footer className="ad-footer"><span>© 2026 GLOW Bus Development System.</span></footer>
-    </StudentLayout>
+    </div>
   );
 };
 

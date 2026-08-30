@@ -1,5 +1,4 @@
 import { useState } from "react";
-import StudentLayout from "../components/StudentLayout";
 import { useTransit } from "../context/TransitContext";
 import "./AdminLayout.css";
 
@@ -53,7 +52,7 @@ const StudentComplaints = () => {
   };
 
   return (
-    <StudentLayout title="Complaints & Support" subtitle="Report transportation issues, feedback, lost items, and track ticket resolutions">
+    <div className="student-view-wrap">
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
         {/* ── SUBMIT COMPLAINT FORM ─────────────────────────────── */}
         <div className="ad-card">
@@ -208,7 +207,7 @@ const StudentComplaints = () => {
       </div>
 
       <footer className="ad-footer"><span>© 2026 GLOW Bus Development System.</span></footer>
-    </StudentLayout>
+    </div>
   );
 };
 

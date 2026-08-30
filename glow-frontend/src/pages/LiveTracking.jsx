@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import StudentLayout from "../components/StudentLayout";
 import { useTransit } from "../context/TransitContext";
 import "./LiveTracking.css";
 
@@ -147,7 +146,7 @@ const LiveTracking = () => {
   ];
 
   return (
-    <StudentLayout title="Live Bus Tracking" subtitle="Real-time GPS telemetry & route checkpoints">
+    <div className="student-view-wrap">
       <div className="lt-root-container">
 
         {/* ── TOP HERO TRIP METRICS ──────────────────────────── */}
@@ -256,9 +255,8 @@ const LiveTracking = () => {
             </div>
           </div>
         </div>
-
       </div>
-    </StudentLayout>
+    </div>
   );
 };
 

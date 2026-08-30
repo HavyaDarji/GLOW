@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import StudentLayout from "../components/StudentLayout";
 import { useTransit } from "../context/TransitContext";
 import "./StudentDashboard.css";
 
@@ -88,7 +87,7 @@ const StudentDashboard = () => {
   ];
 
   return (
-    <StudentLayout title="Dashboard" subtitle={`Good Morning, ${student.name?.split(" ")[0] || "Student"} 👋`}>
+    <div className="sdb-view">
       {/* ── HERO BUS CARD ──────────────────────────────────────── */}
       <div className="sdb-hero-card">
         <div className="sdb-hero-left">
@@ -267,7 +266,7 @@ const StudentDashboard = () => {
         <span>© {new Date().getFullYear()} GLOW — Bus Development System.</span>
         <span>GLOW Smart Transit</span>
       </footer>
-    </StudentLayout>
+    </div>
   );
 };
 

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import StudentLayout from "../components/StudentLayout";
 import { useTransit } from "../context/TransitContext";
 import "./AdminLayout.css";
 
@@ -68,7 +67,7 @@ const StudentEmergency = () => {
   };
 
   return (
-    <StudentLayout title="Emergency & SOS Center" subtitle="Rapid response hotline, instant SOS broadcast, and emergency incident dispatch">
+    <div className="student-view-wrap">
       {/* ── SOS EMERGENCY HERO ─────────────────────────────────── */}
       <div
         style={{
@@ -244,7 +243,7 @@ const StudentEmergency = () => {
       </div>
 
       <footer className="ad-footer"><span>© 2026 GLOW Bus Development System.</span></footer>
-    </StudentLayout>
+    </div>
   );
 };
 

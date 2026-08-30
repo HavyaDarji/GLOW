@@ -1,5 +1,4 @@
 import { useState } from "react";
-import StudentLayout from "../components/StudentLayout";
 import "./Notifications.css";
 
 const Icon = ({ d, size = 20, stroke = "currentColor", fill = "none", strokeWidth = 1.8 }) => (
@@ -96,10 +95,7 @@ const Notifications = () => {
   });
 
   return (
-    <StudentLayout
-      title="Notifications & Alerts"
-      subtitle="Important transportation updates, schedule adjustments & pass alerts"
-    >
+    <div className="student-view-wrap">
       <div className="nf-container">
         {/* ── TOP CONTROLS & TABS ───────────────────────────────── */}
         <div className="nf-header-card">
@@ -169,7 +165,7 @@ const Notifications = () => {
           )}
         </div>
       </div>
-    </StudentLayout>
+    </div>
   );
 };
 

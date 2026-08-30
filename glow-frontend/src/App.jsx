@@ -6,9 +6,15 @@ import { TransitProvider } from "./context/TransitContext";
 import SplashScreen from "./components/SplashScreen";
 import ErrorBoundary from "./components/ErrorBoundary";
 
+// Persistent Role Layout Shells
+import AdminLayout from "./components/AdminLayout";
+import StudentLayout from "./components/StudentLayout";
+import FinanceLayout from "./components/FinanceLayout";
+import TransportLayout from "./components/TransportLayout";
+import DriverLayout from "./components/DriverLayout";
+
 // Landing & Universal Login
 import LandingPage from "./pages/LandingPage";
-import Home from "./pages/Home";
 import LoginPage from "./pages/LoginPage";
 
 // ── Student pages ──────────────────────────────────────────
@@ -77,7 +83,7 @@ function App() {
       <BrowserRouter>
         <ErrorBoundary>
           <Routes>
-            {/* ── Public Landing Page & Login ─────────────── */}
+            {/* ── Public Landing Page & Authentication ─────── */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/landing" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
@@ -85,67 +91,82 @@ function App() {
             <Route path="/login/student" element={<LoginPage />} />
             <Route path="/login/driver" element={<LoginPage />} />
 
-            {/* ── 1. Student Portal Routes ─────────────────── */}
-            <Route path="/student/dashboard" element={<StudentDashboard />} />
-            <Route path="/student/my-bus" element={<StudentMyBus />} />
-            <Route path="/student/my-route" element={<StudentMyRoute />} />
-            <Route path="/student/schedule" element={<StudentSchedule />} />
-            <Route path="/student/timetable" element={<StudentSchedule />} />
-            <Route path="/student/tracking" element={<LiveTracking />} />
-            <Route path="/student/pass" element={<StudentTransportPass />} />
-            <Route path="/student/fees" element={<StudentFees />} />
-            <Route path="/student/notifications" element={<Notifications />} />
-            <Route path="/student/complaints" element={<StudentComplaints />} />
-            <Route path="/student/emergency" element={<StudentEmergency />} />
-            <Route path="/student/profile" element={<StudentProfile />} />
+            {/* ── 1. Student Portal (Persistent Shell + Dynamic Views) ── */}
+            <Route path="/student" element={<StudentLayout />}>
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<StudentDashboard />} />
+              <Route path="my-bus" element={<StudentMyBus />} />
+              <Route path="my-route" element={<StudentMyRoute />} />
+              <Route path="schedule" element={<StudentSchedule />} />
+              <Route path="timetable" element={<StudentSchedule />} />
+              <Route path="tracking" element={<LiveTracking />} />
+              <Route path="pass" element={<StudentTransportPass />} />
+              <Route path="fees" element={<StudentFees />} />
+              <Route path="notifications" element={<Notifications />} />
+              <Route path="complaints" element={<StudentComplaints />} />
+              <Route path="emergency" element={<StudentEmergency />} />
+              <Route path="profile" element={<StudentProfile />} />
+            </Route>
 
-            {/* ── 2. Driver Portal Routes ──────────────────── */}
-            <Route path="/driver/dashboard" element={<DriverDashboard />} />
+            {/* ── 2. Driver Portal (Persistent Shell + Dynamic Views) ── */}
+            <Route path="/driver" element={<DriverLayout />}>
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<DriverDashboard />} />
+            </Route>
 
-            {/* ── 3. Super Admin Routes ────────────────────── */}
-            <Route path="/admin/dashboard" element={<AdminDashboard />} />
-            <Route path="/admin/users" element={<AdminUserManagement />} />
-            <Route path="/admin/students" element={<ManageStudents />} />
-            <Route path="/admin/fleet" element={<ManageFleet />} />
-            <Route path="/admin/drivers" element={<ManageDrivers />} />
-            <Route path="/admin/routes" element={<ManageRoutes />} />
-            <Route path="/admin/schedules" element={<AdminSchedules />} />
-            <Route path="/admin/tracking" element={<AdminTracking />} />
-            <Route path="/admin/finance" element={<AdminFinanceOverview />} />
-            <Route path="/admin/maintenance" element={<AdminMaintenance />} />
-            <Route path="/admin/complaints" element={<AdminComplaints />} />
-            <Route path="/admin/emergencies" element={<AdminEmergencies />} />
-            <Route path="/admin/reports" element={<AdminReports />} />
-            <Route path="/admin/settings" element={<AdminSettings />} />
-            <Route path="/admin/profile" element={<AdminProfile />} />
-            <Route path="/dashboard" element={<AdminDashboard />} />
+            {/* ── 3. Super Admin Portal (Persistent Shell + Dynamic Views) ── */}
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="users" element={<AdminUserManagement />} />
+              <Route path="students" element={<ManageStudents />} />
+              <Route path="fleet" element={<ManageFleet />} />
+              <Route path="drivers" element={<ManageDrivers />} />
+              <Route path="routes" element={<ManageRoutes />} />
+              <Route path="schedules" element={<AdminSchedules />} />
+              <Route path="tracking" element={<AdminTracking />} />
+              <Route path="finance" element={<AdminFinanceOverview />} />
+              <Route path="maintenance" element={<AdminMaintenance />} />
+              <Route path="complaints" element={<AdminComplaints />} />
+              <Route path="emergencies" element={<AdminEmergencies />} />
+              <Route path="reports" element={<AdminReports />} />
+              <Route path="settings" element={<AdminSettings />} />
+              <Route path="profile" element={<AdminProfile />} />
+            </Route>
+            <Route path="/dashboard" element={<Navigate to="/admin/dashboard" replace />} />
 
-            {/* ── 4. Transport Manager Routes ──────────────── */}
-            <Route path="/transport/dashboard" element={<TransportDashboard />} />
-            <Route path="/transport/fleet" element={<ManageFleet />} />
-            <Route path="/transport/drivers" element={<ManageDrivers />} />
-            <Route path="/transport/routes" element={<ManageRoutes />} />
-            <Route path="/transport/schedules" element={<AdminSchedules />} />
-            <Route path="/transport/tracking" element={<AdminTracking />} />
-            <Route path="/transport/students" element={<StudentTransport />} />
-            <Route path="/transport/maintenance" element={<AdminMaintenance />} />
-            <Route path="/transport/complaints" element={<AdminComplaints />} />
-            <Route path="/transport/emergencies" element={<AdminEmergencies />} />
-            <Route path="/transport/reports" element={<TransportReports />} />
+            {/* ── 4. Transport Manager Portal (Persistent Shell + Dynamic Views) ── */}
+            <Route path="/transport" element={<TransportLayout />}>
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<TransportDashboard />} />
+              <Route path="fleet" element={<ManageFleet />} />
+              <Route path="drivers" element={<ManageDrivers />} />
+              <Route path="routes" element={<ManageRoutes />} />
+              <Route path="schedules" element={<AdminSchedules />} />
+              <Route path="tracking" element={<AdminTracking />} />
+              <Route path="students" element={<StudentTransport />} />
+              <Route path="maintenance" element={<AdminMaintenance />} />
+              <Route path="complaints" element={<AdminComplaints />} />
+              <Route path="emergencies" element={<AdminEmergencies />} />
+              <Route path="reports" element={<TransportReports />} />
+            </Route>
 
-            {/* ── 5. Finance Admin Routes ──────────────────── */}
-            <Route path="/finance/dashboard" element={<FinanceDashboard />} />
-            <Route path="/finance/students" element={<FinanceStudentsFees />} />
-            <Route path="/finance/fee-structure" element={<FeeStructure />} />
-            <Route path="/finance/payments" element={<FinancePayments />} />
-            <Route path="/finance/pending" element={<PendingFees />} />
-            <Route path="/finance/verification" element={<PaymentVerification />} />
-            <Route path="/finance/refunds" element={<FinanceRefunds />} />
-            <Route path="/finance/discounts" element={<DiscountsScholarships />} />
-            <Route path="/finance/receipts" element={<ReceiptsInvoices />} />
-            <Route path="/finance/reports" element={<FinancialReports />} />
-            <Route path="/finance/audit" element={<FinanceAuditLogs />} />
-            <Route path="/finance/profile" element={<FinanceProfile />} />
+            {/* ── 5. Finance Admin Portal (Persistent Shell + Dynamic Views) ── */}
+            <Route path="/finance" element={<FinanceLayout />}>
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<FinanceDashboard />} />
+              <Route path="students" element={<FinanceStudentsFees />} />
+              <Route path="fee-structure" element={<FeeStructure />} />
+              <Route path="payments" element={<FinancePayments />} />
+              <Route path="pending" element={<PendingFees />} />
+              <Route path="verification" element={<PaymentVerification />} />
+              <Route path="refunds" element={<FinanceRefunds />} />
+              <Route path="discounts" element={<DiscountsScholarships />} />
+              <Route path="receipts" element={<ReceiptsInvoices />} />
+              <Route path="reports" element={<FinancialReports />} />
+              <Route path="audit" element={<FinanceAuditLogs />} />
+              <Route path="profile" element={<FinanceProfile />} />
+            </Route>
 
             {/* ── Catch-all ────────────────────────────────── */}
             <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import StudentLayout from "../components/StudentLayout";
 import "./AdminLayout.css";
 
 const Icon = ({ d, size = 20, stroke = "currentColor", fill = "none", strokeWidth = 1.8 }) => (
@@ -31,7 +30,7 @@ const StudentSchedule = () => {
   ];
 
   return (
-    <StudentLayout title="Transport Schedule" subtitle="Route R-04 daily timetables, weekly rotations, and holiday transit calendar">
+    <div className="student-view-wrap">
       {/* ── TABS ───────────────────────────────────────────────── */}
       <div style={{ display: "flex", gap: 10, marginBottom: 20 }}>
         {[
@@ -220,7 +219,7 @@ const StudentSchedule = () => {
       )}
 
       <footer className="ad-footer"><span>© 2026 GLOW Bus Development System.</span></footer>
-    </StudentLayout>
+    </div>
   );
 };
 

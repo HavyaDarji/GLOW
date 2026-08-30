@@ -30,6 +30,30 @@ body {
   position: relative;
 }
 
+/* ── PERSISTENT LAYOUT CHILD RESET ────────────────────────── */
+.ad-content .ad-wrapper,
+.ad-content .ad-root {
+  min-height: auto;
+  background: transparent;
+  display: block;
+}
+
+.ad-content .ad-sidebar,
+.ad-content .ad-topbar {
+  display: none !important;
+}
+
+.ad-content .ad-main {
+  padding: 0 !important;
+  display: block;
+  flex: 1;
+  width: 100%;
+}
+
+.ad-content .ad-content {
+  padding: 0 !important;
+}
+
 /* ════════════════════════════════════════════════════════════
    SIDEBAR
 ════════════════════════════════════════════════════════════ */

@@ -17,6 +17,30 @@
   position: relative;
 }
 
+/* ── PERSISTENT LAYOUT CHILD RESET ────────────────────────── */
+.sl-content .sl-wrapper,
+.sl-content .sl-root {
+  min-height: auto;
+  background: transparent;
+  display: block;
+}
+
+.sl-content .sl-sidebar,
+.sl-content .sl-topbar {
+  display: none !important;
+}
+
+.sl-content .sl-main {
+  padding: 0 !important;
+  display: block;
+  flex: 1;
+  width: 100%;
+}
+
+.sl-content .sl-content {
+  padding: 0 !important;
+}
+
 .sl-main {
   flex: 1;
   display: flex;

@@ -1,6 +1,4 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import AdminSidebar from "../components/AdminSidebar";
 import { useTransit } from "../context/TransitContext";
 import "./AdminLayout.css";
 import "./AdminDashboard.css";
@@ -77,63 +75,12 @@ const FleetMap = () => (
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
-  const { currentAdmin, students, buses, emergencies, auditLogs } = useTransit();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  const adminName = currentAdmin?.name || "Dr. Arvind Patel";
-  const adminRole = currentAdmin?.role || "Super Admin";
-  const adminInitials = currentAdmin?.avatar ||
-    adminName
-      .trim()
-      .split(" ")
-      .filter(Boolean)
-      .map((n) => n[0])
-      .slice(0, 2)
-      .join("")
-      .toUpperCase() || "AP";
+  const { students, auditLogs } = useTransit();
 
   return (
-    <div className="ad-wrapper">
-      <div className="ad-root">
-        <AdminSidebar activeId="dashboard" isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-
-        <div className="ad-main">
-          {/* Topbar */}
-          <header className="ad-topbar">
-            <button className="ad-hamburger" onClick={() => setSidebarOpen(true)} aria-label="Open menu">
-              <Icon d="M3 12h18M3 6h18M3 18h18" size={22} />
-            </button>
-            <div className="ad-topbar-title-wrap">
-              <h1 className="ad-topbar-title">Super Admin Command Center</h1>
-              <p className="ad-topbar-subtitle">University Fleet, Operations, Student Transit & System Control</p>
-            </div>
-            <div className="ad-search-wrap">
-              <Icon d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" size={16} />
-              <input className="ad-search" placeholder="Search buses, drivers, students, trips..." aria-label="Search" />
-            </div>
-            <div className="ad-topbar-right">
-              <button className="ad-notif-btn" aria-label="Emergencies" onClick={() => navigate("/admin/emergencies")}>
-                <Icon d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01" size={20} stroke="#ef4444" />
-                <span className="ad-notif-dot" style={{ background: "#ef4444" }}>1</span>
-              </button>
-              <div
-                className="ad-topbar-profile"
-                onClick={() => navigate("/admin/profile")}
-                style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}
-                title={`${adminName} (${adminRole}) — Click to view Profile`}
-              >
-                <div className="ad-avatar">{adminInitials}</div>
-                <div className="ad-avatar-info">
-                  <span className="ad-avatar-name">{adminName}</span>
-                  <span className="ad-avatar-role">{adminRole}</span>
-                </div>
-              </div>
-            </div>
-          </header>
-
-          <main className="ad-content">
-            {/* ── 8 TOP LEVEL STAT KPI CARDS ───────────────────────── */}
-            <section className="adb-stats-grid" aria-label="Super Admin KPIs">
+    <div className="adb-view">
+      {/* ── 8 TOP LEVEL STAT KPI CARDS ───────────────────────── */}
+      <section className="adb-stats-grid" aria-label="Super Admin KPIs">
               {[
                 { label: "Students", value: students ? students.length.toLocaleString() : "4,250", sub: "Registered", path: "/admin/students", icon: "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" },
                 { label: "Buses", value: "85", sub: "Total Fleet", path: "/admin/fleet", icon: "M3 12h18M3 6h18M3 18h18" },
@@ -314,9 +261,6 @@ const AdminDashboard = () => {
             <footer className="ad-footer">
               <span>© 2026 GLOW Bus Management System · All rights reserved.</span>
             </footer>
-          </main>
-        </div>
-      </div>
     </div>
   );
 };

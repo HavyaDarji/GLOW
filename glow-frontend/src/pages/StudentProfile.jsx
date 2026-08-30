@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import StudentLayout from "../components/StudentLayout";
 import { useTransit } from "../context/TransitContext";
 import "./StudentProfile.css";
 
@@ -73,7 +72,7 @@ const StudentProfile = () => {
     .toUpperCase() || "ST";
 
   return (
-    <StudentLayout title="Student Profile" subtitle="Transit identity, pass verification & contact details">
+    <div className="student-view-wrap">
       <div className="sp-container">
         {savedSuccess && (
           <div className="sp-alert-success">
@@ -360,7 +359,7 @@ const StudentProfile = () => {
           </div>
         </div>
       )}
-    </StudentLayout>
+    </div>
   );
 };
 

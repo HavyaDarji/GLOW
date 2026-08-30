@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import StudentLayout from "../components/StudentLayout";
 import "../pages/AdminLayout.css";
 
 const Icon = ({ d, size = 20, stroke = "currentColor", fill = "none", strokeWidth = 1.8 }) => (
@@ -54,7 +53,7 @@ const StudentMyRoute = () => {
   const navigate = useNavigate();
   const [tab, setTab] = useState("morning");
   return (
-    <StudentLayout title="My Route" subtitle="Route R-04 — Chandkheda to University Campus">
+    <div className="student-view-wrap">
       {/* Route header */}
       <div style={{ background:"#fff", border:"1px solid #e8eaf0", borderRadius:14, padding:"20px 22px" }}>
         <div style={{ display:"flex", alignItems:"center", gap:16, marginBottom:16, flexWrap:"wrap" }}>
@@ -127,7 +126,7 @@ const StudentMyRoute = () => {
       </div>
 
       <footer className="ad-footer"><span>© 2026 GLOW Bus Development System.</span></footer>
-    </StudentLayout>
+    </div>
   );
 };
 export default StudentMyRoute;
