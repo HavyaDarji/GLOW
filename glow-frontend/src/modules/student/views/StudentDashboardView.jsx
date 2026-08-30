@@ -61,7 +61,7 @@ const MiniMap = ({ progress = 46 }) => {
   );
 };
 
-const StudentDashboard = () => {
+const StudentDashboardView = () => {
   const navigate = useNavigate();
   const { currentStudent, liveBusTelemetry } = useTransit();
 
