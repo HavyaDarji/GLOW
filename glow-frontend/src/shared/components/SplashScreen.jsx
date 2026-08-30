@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
-import GlowLogo from "../assets/GlowLogo";
+import glowVideo from "../assets/glow-logo.mp4";
 import "./SplashScreen.css";
 
 const SplashScreen = ({ onFinish }) => {
   const [phase, setPhase] = useState("enter");
 
   useEffect(() => {
-    const t1 = setTimeout(() => setPhase("hold"), 300);
-    const t2 = setTimeout(() => setPhase("exit"), 900);
+    const t1 = setTimeout(() => setPhase("hold"), 500);
+    const t2 = setTimeout(() => setPhase("exit"), 2000);
     const t3 = setTimeout(() => {
       if (onFinish) onFinish();
-    }, 1200);
+    }, 2400);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -27,9 +27,15 @@ const SplashScreen = ({ onFinish }) => {
       style={{ cursor: "pointer" }}
     >
       <div className="splash-logo-wrap">
-        <div className="splash-fallback-logo">
-          <GlowLogo width={220} />
-        </div>
+        <video
+          className="splash-logo-video"
+          src={glowVideo}
+          autoPlay
+          muted
+          playsInline
+          loop
+          draggable={false}
+        />
 
         <div className="splash-tagline">
           BUS MANAGEMENT SYSTEM
@@ -38,10 +44,6 @@ const SplashScreen = ({ onFinish }) => {
         <div className="splash-bar-track">
           <div className="splash-bar-fill" />
         </div>
-
-        <span style={{ fontSize: 11, color: "#94a3b8", marginTop: 8, fontWeight: 600 }}>
-          Click anywhere to enter
-        </span>
       </div>
     </div>
   );
