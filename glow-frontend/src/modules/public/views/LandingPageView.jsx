@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import GlowLogo from "../../../shared/assets/GlowLogo";
 import passKitImg from "../../../shared/assets/glow-transit-hero-kit.jpg";
-import "../styles/LandingPage.css";
+import "./LandingPage.css";
 
 const LandingPageView = () => {
   const navigate = useNavigate();

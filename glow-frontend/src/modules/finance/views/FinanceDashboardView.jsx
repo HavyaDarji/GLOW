@@ -4,8 +4,8 @@ import FinanceSidebar from "../layout/FinanceSidebar";
 import RoleSwitcherBar from "../../../shared/components/RoleSwitcherBar";
 import { useTransit } from "../../../shared/context/TransitContext";
 import { exportToExcel } from "../../../shared/utils/excelExport";
-import { RecordOfflinePaymentModal, ViewReceiptModal, SendBulkRemindersModal } from "../components/FinanceModals";
-import "../../admin/styles/AdminLayout.css";
+import { RecordOfflinePaymentModal, ViewReceiptModal, SendBulkRemindersModal } from "./FinanceModals";
+import "../../admin/layout/AdminLayout.css";
 
 const Icon = ({ d, size = 20, stroke = "currentColor", fill = "none", strokeWidth = 1.8 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={stroke}

@@ -2,7 +2,7 @@ import { useState } from "react";
 import TransportSidebar from "../layout/TransportSidebar";
 import { useTransit } from "../../../shared/context/TransitContext";
 import { exportStudentsToXLSX } from "../../../shared/utils/excelExport";
-import "../../admin/styles/AdminLayout.css";
+import "../../admin/layout/AdminLayout.css";
 
 const Icon = ({ d, size = 20, stroke = "currentColor", fill = "none", strokeWidth = 1.8 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={stroke}

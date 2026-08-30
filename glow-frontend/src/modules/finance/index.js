@@ -1,6 +1,6 @@
 export { default as FinanceLayout } from "./layout/FinanceLayout";
 export { default as FinanceSidebar } from "./layout/FinanceSidebar";
-export * from "./components/FinanceModals";
+export * from "./views/FinanceModals";
 
 export { default as FinanceDashboardView } from "./views/FinanceDashboardView";
 export { default as FinanceStudentsFeesView } from "./views/FinanceStudentsFeesView";

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useTransit } from "../../../shared/context/TransitContext";
 import GlowLogo from "../../../shared/assets/GlowLogo";
-import "../../admin/styles/AdminLayout.css";
+import "../../admin/layout/AdminLayout.css";
 
 
 const Icon = ({ d, size = 20, stroke = "currentColor", fill = "none", strokeWidth = 1.8 }) => (

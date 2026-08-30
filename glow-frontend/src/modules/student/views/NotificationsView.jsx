@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../styles/Notifications.css";
+import "./Notifications.css";
 
 const Icon = ({ d, size = 20, stroke = "currentColor", fill = "none", strokeWidth = 1.8 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={stroke}

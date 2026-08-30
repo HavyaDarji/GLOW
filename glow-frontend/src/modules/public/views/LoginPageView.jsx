@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import GlowLogo from "../../../shared/assets/GlowLogo";
 import studentsBannerImg from "../../../shared/assets/glow-students-banner.jpg";
 import { useTransit } from "../../../shared/context/TransitContext";
-import "../styles/LoginPage.css";
+import "./LoginPage.css";
 
 const GoogleIcon = () => (
   <svg width="19" height="19" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
