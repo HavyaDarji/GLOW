@@ -1,7 +1,6 @@
 /* ============================================================
-   SPLASH SCREEN — GLOW Bus Development System
-   5-second intro: fade-in → hold → fade-out
-   Background: white
+   SPLASH SCREEN — GLOW Bus Management System
+   Background: White with high-contrast Blue & Slate
    ============================================================ */
 
 .splash-root {
@@ -13,140 +12,80 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
 }
-
-/* glow ring removed — not needed on white background */
 
 /* ── Logo wrapper ─────────────────────────────────────────── */
 .splash-logo-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  justify-content: center;
+  gap: 20px;
   position: relative;
   z-index: 2;
+  text-align: center;
+}
+
+/* ── Fallback / Instant Vector Logo ───────────────────────── */
+.splash-fallback-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  animation: logoPulse 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* ── Video logo ───────────────────────────────────────────── */
 .splash-logo-video {
-  width: clamp(200px, 30vw, 340px);
+  width: clamp(220px, 32vw, 360px);
   height: auto;
   object-fit: contain;
   user-select: none;
-  /* blend video background into white — removes the "floating box" look */
   mix-blend-mode: multiply;
-  /* start invisible & small */
-  opacity: 0;
-  transform: scale(0.82);
+  display: block;
 }
 
 /* ── Tagline ──────────────────────────────────────────────── */
 .splash-tagline {
-  font-family: 'Inter', 'Segoe UI', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 4px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3.5px;
   text-transform: uppercase;
-  color: rgba(30, 30, 30, 0);
-  opacity: 0;
-  transform: translateY(8px);
+  color: #0f172a;
+  opacity: 0.9;
+  transform: translateY(0);
 }
 
 /* ── Progress bar ─────────────────────────────────────────── */
 .splash-bar-track {
-  width: clamp(160px, 22vw, 260px);
-  height: 3px;
-  background: rgba(0, 0, 0, 0.10);
+  width: clamp(180px, 24vw, 280px);
+  height: 4px;
+  background: #e2e8f0;
   border-radius: 99px;
   overflow: hidden;
-  opacity: 0;
+  margin-top: 4px;
 }
 
 .splash-bar-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #2563eb, #818cf8, #2563eb);
+  background: linear-gradient(90deg, #0066ff, #38bdf8, #0066ff);
   background-size: 200% 100%;
   border-radius: 99px;
+  animation: barFill 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-/* ============================================================
-   PHASE: enter  (0 → ~1.4s)
-   Video fades + scales in, ring expands, tagline rises
-   ============================================================ */
-.splash-enter .splash-logo-video {
-  animation: logoEnter 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
-}
-
-.splash-enter .splash-tagline {
-  animation: taglineEnter 0.8s ease-out 0.7s forwards;
-}
-
-.splash-enter .splash-bar-track {
-  animation: barFadeIn 0.4s ease 0.9s forwards;
-}
-
-.splash-enter .splash-bar-fill {
-  animation: barFill 5.0s linear 0.9s forwards;
-}
-
-/* ============================================================
-   PHASE: hold  (~1.4s → ~4.2s)
-   Video steady — no blinking, no pulsing
-   ============================================================ */
-.splash-hold .splash-logo-video {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.splash-hold .splash-tagline {
-  opacity: 1;
-  transform: translateY(0);
-  color: rgba(30, 30, 30, 0.75);
-}
-
-.splash-hold .splash-bar-track {
-  opacity: 1;
-}
-
-.splash-hold .splash-bar-fill {
-  /* bar continues from enter phase */
-  animation: barFill 5.0s linear 0.9s forwards, barShimmer 1.2s linear infinite;
-}
-
-/* ============================================================
-   PHASE: exit  (~4.2s → 5s)
-   Everything fades out + scales down slightly
-   ============================================================ */
-.splash-exit .splash-logo-video {
-  animation: logoExit 0.75s cubic-bezier(0.55, 0, 1, 0.45) forwards;
-}
-
-.splash-exit .splash-tagline {
-  animation: fadeOut 0.6s ease forwards;
-}
-
-.splash-exit .splash-bar-track {
-  animation: fadeOut 0.5s ease forwards;
-}
-
-.splash-exit {
-  animation: bgFadeOut 0.75s ease forwards;
-}
-
-/* ============================================================
-   KEYFRAMES
-   ============================================================ */
-
-/* Logo / video: enter */
-@keyframes logoEnter {
-  from {
+/* ── Animation Keyframes ──────────────────────────────────── */
+@keyframes logoPulse {
+  0% {
     opacity: 0;
-    transform: scale(0.82);
+    transform: scale(0.85);
   }
-  60% {
+  50% {
     opacity: 1;
-    transform: scale(1.04);
+    transform: scale(1.02);
   }
   100% {
     opacity: 1;
@@ -154,58 +93,30 @@
   }
 }
 
-/* Logo / video: exit */
-@keyframes logoExit {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-}
-
-/* Tagline: enter */
-@keyframes taglineEnter {
-  from { opacity: 0; transform: translateY(8px); color: rgba(30, 30, 30, 0); }
-  to   { opacity: 1; transform: translateY(0);   color: rgba(30, 30, 30, 0.75); }
-}
-
-/* Generic fade out */
-@keyframes fadeOut {
-  from { opacity: 1; }
-  to   { opacity: 0; }
-}
-
-/* Background fade at exit */
-@keyframes bgFadeOut {
-  from { background: #ffffff; opacity: 1; }
-  to   { background: #ffffff; opacity: 0; }
-}
-
-/* Progress bar fill — 5s full width, timed to match splash duration */
 @keyframes barFill {
-  from { width: 0%; }
-  to   { width: 100%; }
-}
-
-/* Bar track fade in */
-@keyframes barFadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-/* Bar shimmer */
-@keyframes barShimmer {
-  from { background-position: 200% 0; }
-  to   { background-position: -200% 0; }
-}
-
-/* ── RESPONSIVE ─────────────────────────────────────────────── */
-@media (max-width: 480px) {
-  .splash-glow-ring {
-    width: 320px;
-    height: 320px;
+  0% {
+    width: 0%;
   }
+  60% {
+    width: 75%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* ── Phases ───────────────────────────────────────────────── */
+.splash-enter {
+  opacity: 1;
+}
+
+.splash-hold {
+  opacity: 1;
+}
+
+.splash-exit {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.02);
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
