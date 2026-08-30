@@ -80,8 +80,16 @@ import {
 } from "./modules/finance";
 
 function App() {
+  const [showSplash, setShowSplash] = useState(true);
+
+  const handleSplashFinish = useCallback(() => {
+    setShowSplash(false);
+  }, []);
+
   return (
     <TransitProvider>
+      {showSplash && <SplashScreen onFinish={handleSplashFinish} />}
+
       <BrowserRouter>
         <ErrorBoundary>
           <Routes>
