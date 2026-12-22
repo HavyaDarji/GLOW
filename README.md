@@ -1,10 +1,17 @@
-# GLOW — Campus Transit & Fleet Management System
+<div align="center">
+  <img src="GL%20w.png" alt="GLOW Official Logo" width="180" />
 
-GLOW is an enterprise-grade university transit and smart fleet mobility platform designed for high-precision real-time bus tracking, encrypted RFID/QR digital passes, automated fee reconciliations, and instant safety command.
+  <h1>GLOW</h1>
 
-<p align="center">
-  <img src="GL%20w.png" alt="GLOW Official Logo" width="220" />
-</p>
+  <p><strong>Enterprise Campus Transit &amp; Fleet Management Platform</strong></p>
+
+  <p>
+    <img src="https://img.shields.io/badge/React-19-0066FF?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+    <img src="https://img.shields.io/badge/Vite-8-0F172A?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
+    <img src="https://img.shields.io/badge/React_Router-7-0066FF?style=for-the-badge&logo=reactrouter&logoColor=white" alt="React Router 7" />
+    <img src="https://img.shields.io/badge/SheetJS-xlsx-0F172A?style=for-the-badge&logo=googlesheets&logoColor=white" alt="SheetJS xlsx" />
+  </p>
+</div>
 
 ---
 
