@@ -57,41 +57,69 @@ flowchart TB
 
 ## Project Structure
 
+```mermaid
+flowchart LR
+    Root["GLOW/"] --> Src["src/"]
+    Root --> Public["public/"]
+    Root --> Pkg["package.json & vite.config.js"]
+
+    Src --> Modules["modules/"]
+    Src --> Shared["shared/"]
+    Src --> App["App.jsx"]
+
+    Modules --> M1["student/ (layout/ & views/)"]
+    Modules --> M2["driver/ (layout/ & views/)"]
+    Modules --> M3["admin/ (layout/ & views/)"]
+    Modules --> M4["finance/ (layout/ & views/)"]
+    Modules --> M5["transport/ (layout/ & views/)"]
+    Modules --> M6["public/ (views/)"]
+
+    Shared --> S1["assets/"]
+    Shared --> S2["components/"]
+    Shared --> S3["context/"]
+    Shared --> S4["data/"]
+    Shared --> S5["services/"]
+    Shared --> S6["utils/"]
+```
+
 ```text
-src/
-├── modules/
-│   ├── student/                  # Student Mobility Portal
-│   │   ├── layout/               # StudentLayout, StudentSidebar
-│   │   └── views/                # Dashboard, LiveTracking, Pass, Fees, Schedule, SOS
+GLOW/
+├── public/                       # Static public assets & icons
+├── src/
+│   ├── modules/                  # Role-based domain modules
+│   │   ├── student/              # Student Mobility Portal
+│   │   │   ├── layout/           # StudentLayout, StudentSidebar
+│   │   │   └── views/            # Dashboard, LiveTracking, Pass, Fees, Schedule, SOS
+│   │   ├── driver/               # Driver Mobile Cockpit
+│   │   │   ├── layout/           # DriverLayout
+│   │   │   └── views/            # DriverDashboardView (GPS & QR Check-In)
+│   │   ├── admin/                # Super Admin Command Center
+│   │   │   ├── layout/           # AdminLayout, AdminSidebar
+│   │   │   └── views/            # Fleet, Drivers, Routes, Schedules, Maintenance, Reports
+│   │   ├── finance/              # Finance & Billing Division
+│   │   │   ├── layout/           # FinanceLayout, FinanceSidebar
+│   │   │   └── views/            # FeeStructure, Payments, Verification, Refunds, AuditLogs
+│   │   ├── transport/            # Transport Operations Hub
+│   │   │   ├── layout/           # TransportLayout, TransportSidebar
+│   │   │   └── views/            # TransportDashboard, StudentTransport, Reports
+│   │   └── public/               # Public & Authentication
+│   │       └── views/            # LandingPageView, LoginPageView
 │   │
-│   ├── driver/                   # Driver Mobile Cockpit
-│   │   ├── layout/               # DriverLayout
-│   │   └── views/                # DriverDashboardView (GPS & QR Check-In)
+│   ├── shared/                   # Cross-cutting core infrastructure
+│   │   ├── assets/               # Brand media & video assets
+│   │   ├── components/           # SplashScreen, ErrorBoundary, RoleSwitcherBar
+│   │   ├── context/              # TransitContext
+│   │   ├── data/                 # Domain schemas & datasets
+│   │   ├── services/             # Telemetry & API service layers
+│   │   └── utils/                # Excel export & formatting utilities
 │   │
-│   ├── admin/                    # Super Admin Command Center
-│   │   ├── layout/               # AdminLayout, AdminSidebar
-│   │   └── views/                # Fleet, Drivers, Routes, Schedules, Maintenance, Reports
-│   │
-│   ├── finance/                  # Finance & Billing Division
-│   │   ├── layout/               # FinanceLayout, FinanceSidebar
-│   │   └── views/                # FeeStructure, Payments, Verification, Refunds, AuditLogs
-│   │
-│   ├── transport/                # Transport Operations Hub
-│   │   ├── layout/               # TransportLayout, TransportSidebar
-│   │   └── views/                # TransportDashboard, StudentTransport, Reports
-│   │
-│   └── public/                   # Public & Authentication
-│       └── views/                # LandingPageView, LoginPageView
+│   ├── App.jsx                   # Application router & portal orchestration
+│   ├── main.jsx                  # React entry point
+│   └── index.css                 # Global design tokens & styles
 │
-├── shared/                       # Cross-Cutting Core Infrastructure
-│   ├── assets/                   # Brand media, 3D visuals & video assets
-│   ├── components/               # SplashScreen, ErrorBoundary, RoleSwitcherBar
-│   ├── context/                  # TransitContext
-│   ├── data/                     # Domain schemas & datasets
-│   ├── services/                 # Telemetry & API service layers
-│   └── utils/                    # Excel export & formatting utilities
-│
-└── App.jsx                       # Application router & portal orchestration
+├── index.html                    # HTML entry template
+├── package.json                  # Dependencies & scripts
+└── vite.config.js                # Vite bundler configuration
 ```
 
 ---
