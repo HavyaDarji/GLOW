@@ -2,7 +2,9 @@
 
 GLOW is an enterprise-grade university transit and smart fleet mobility platform designed for high-precision real-time bus tracking, encrypted RFID/QR digital passes, automated fee reconciliations, and instant safety command.
 
-![GLOW 3D Enterprise Architecture](public/glow-3d-architecture.jpg)
+<p align="center">
+  <img src="GL%20w.png" alt="GLOW Official Logo" width="220" />
+</p>
 
 ---
 
