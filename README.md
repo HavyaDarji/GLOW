@@ -6,59 +6,104 @@ GLOW is an enterprise-grade university transit and smart fleet mobility platform
 
 ---
 
-## System Architecture & Modular Structure
+## System Architecture
 
-GLOW is organized around **role-based domain modules** with persistent role layouts, isolated view components, and a shared core infrastructure layer:
+GLOW follows a **modular domain-driven frontend architecture** where each user role operates within an isolated module (`layout/` + `views/`) backed by a unified shared infrastructure layer:
+
+```mermaid
+flowchart TB
+    Entry["App.jsx (Role-Based Router & Splash Orchestration)"]
+    Public["Public & Auth Module (/landing, /login)"]
+
+    subgraph Portals["Role-Based Domain Modules"]
+        Student["Student Mobility Portal (/student/*)"]
+        Driver["Driver Mobile Cockpit (/driver/*)"]
+        Admin["Super Admin Command Center (/admin/*)"]
+        Finance["Finance & Billing Division (/finance/*)"]
+        Transport["Transport Operations Hub (/transport/*)"]
+    end
+
+    subgraph Shared["Shared Core Infrastructure (src/shared/)"]
+        Context["TransitContext (Global State)"]
+        Services["telemetryService (GPS & Alerts)"]
+        Components["SplashScreen, ErrorBoundary, RoleSwitcherBar"]
+        Utils["excelExport & Data Schemas"]
+    end
+
+    Entry --> Public
+    Public --> Student
+    Public --> Driver
+    Public --> Admin
+    Public --> Finance
+    Public --> Transport
+
+    Student --> Shared
+    Driver --> Shared
+    Admin --> Shared
+    Finance --> Shared
+    Transport --> Shared
+```
+
+---
+
+## Project Structure
 
 ```text
 src/
 ├── modules/
-│   ├── student/          # Student Mobility Portal (layout/ & views/)
-│   ├── driver/           # Driver Mobile Cockpit (layout/ & views/)
-│   ├── admin/            # Super Admin Command Center (layout/ & views/)
-│   ├── finance/          # Finance & Billing Division (layout/ & views/)
-│   ├── transport/        # Transport Operations Hub (layout/ & views/)
-│   └── public/           # Landing & Authentication Views
+│   ├── student/                  # Student Mobility Portal
+│   │   ├── layout/               # StudentLayout, StudentSidebar
+│   │   └── views/                # Dashboard, LiveTracking, Pass, Fees, Schedule, SOS
+│   │
+│   ├── driver/                   # Driver Mobile Cockpit
+│   │   ├── layout/               # DriverLayout
+│   │   └── views/                # DriverDashboardView (GPS & QR Check-In)
+│   │
+│   ├── admin/                    # Super Admin Command Center
+│   │   ├── layout/               # AdminLayout, AdminSidebar
+│   │   └── views/                # Fleet, Drivers, Routes, Schedules, Maintenance, Reports
+│   │
+│   ├── finance/                  # Finance & Billing Division
+│   │   ├── layout/               # FinanceLayout, FinanceSidebar
+│   │   └── views/                # FeeStructure, Payments, Verification, Refunds, AuditLogs
+│   │
+│   ├── transport/                # Transport Operations Hub
+│   │   ├── layout/               # TransportLayout, TransportSidebar
+│   │   └── views/                # TransportDashboard, StudentTransport, Reports
+│   │
+│   └── public/                   # Public & Authentication
+│       └── views/                # LandingPageView, LoginPageView
 │
-├── shared/
-│   ├── assets/           # Brand media, logos & visual assets
-│   ├── components/       # SplashScreen, ErrorBoundary, RoleSwitcherBar
-│   ├── context/          # Global state & transit telemetry context
-│   ├── data/             # Domain schemas & mock datasets
-│   ├── services/         # Telemetry & API service layers
-│   └── utils/            # Export & formatting utilities
+├── shared/                       # Cross-Cutting Core Infrastructure
+│   ├── assets/                   # Brand media, 3D visuals & video assets
+│   ├── components/               # SplashScreen, ErrorBoundary, RoleSwitcherBar
+│   ├── context/                  # TransitContext
+│   ├── data/                     # Domain schemas & datasets
+│   ├── services/                 # Telemetry & API service layers
+│   └── utils/                    # Excel export & formatting utilities
 │
-└── App.jsx               # Role-based routing & portal orchestration
+└── App.jsx                       # Application router & portal orchestration
 ```
 
 ---
 
 ## Core System Portals
 
-### 1. Student Mobility Portal (`/student/dashboard`)
-- **Live 3-Second GPS Telemetry**: Real-time interactive map with bus location, upcoming stop ETAs, speed indicator, and traffic warnings.
-- **Encrypted Digital QR Pass**: Encrypted anti-counterfeit QR pass with student ID, route allocation, and 1-click PDF download.
-- **Fees & Payment Receipts**: Online UPI/Card gateway, downloadable tax invoices, and payment history.
-- **Emergency & SOS Dispatch**: One-tap emergency broadcast alerting campus security and dispatch with live GPS coordinates.
+| Portal | Route Prefix | Key Capabilities |
+|---|---|---|
+| **Student Mobility Portal** | `/student/*` | 3-second live GPS telemetry, encrypted QR pass, online fee receipts, 24/7 SOS dispatch |
+| **Driver Mobile Cockpit** | `/driver/*` | Trip telemetry control, sub-2-second QR boarding scanner, route sequencer & delay alerts |
+| **Super Admin Command Center** | `/admin/*` | Fleet governance, RBAC user management, route/driver assignments, maintenance & SOS logs |
+| **Finance & Billing Division** | `/finance/*` | Revenue reconciliation, offline challan verification, tax receipts, `.xlsx` ledger exports |
+| **Transport Operations Hub** | `/transport/*` | Route capacity balancing, semester & exam staggered schedules, student transport transfers |
 
-### 2. Driver Mobile Cockpit (`/driver/dashboard`)
-- **Trip Telemetry Control**: Start, pause, and complete trips with automated speed logging and GPS broadcast.
-- **Passenger Check-In**: High-speed camera QR scanner for sub-2-second student pass validation.
-- **Route Navigator & Delays**: Step-by-step turn sequence and 1-click delay broadcast to students.
+---
 
-### 3. Super Admin Command Center (`/admin/dashboard`)
-- **Fleet Governance**: Real-time status across campus shuttles and transit corridors.
-- **User & Roster Management**: RBAC roles, driver assignments, and student route transfers.
-- **Maintenance & Incidents**: Vehicle fitness certificates, fuel consumption metrics, and SOS logs.
+## Tech Stack
 
-### 4. Finance & Billing Division (`/finance/dashboard`)
-- **Revenue Reconciliation**: Track fee realizations, pending dues, and automated payment receipts.
-- **Offline Challan Verification**: Verify bank slips with certified audit stamps.
-- **Ledger Export**: 1-click Excel (`.xlsx`) and PDF revenue reports.
-
-### 5. Transport Operations Hub (`/transport/dashboard`)
-- **Route Optimization**: Real-time capacity balancing to prevent overcrowding.
-- **Schedule Management**: Regular semester and exam special staggered shifts.
+- **Frontend**: React 19, React Router v7, Vite 8
+- **Data & Export**: SheetJS (`xlsx`) for certified financial/operational exports
+- **Styling**: Modular CSS with a high-contrast white, electric-blue (`#0066ff`), and slate design system
 
 ---
 
