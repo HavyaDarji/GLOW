@@ -1,9 +1,13 @@
 node_modules/
 dist/
 dist-ssr/
-*.local
 .env
 .env.*
+*.local
+*.pem
+*.key
+*.crt
+secrets/
 logs/
 *.log
 npm-debug.log*
